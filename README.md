@@ -172,6 +172,46 @@ docker compose up --build
 > 
 > **Note:** Metrics will be empty until you generate API traffic. Use the commands in the [Generating Metrics Data for Grafana](#generating-metrics-data-for-grafana) section to populate the dashboard with live data.
 
+### Managing Services
+
+**View all running containers:**
+```bash
+docker compose ps
+```
+
+**Stop all services (keeps data):**
+```bash
+docker compose stop
+```
+
+**Restart all services:**
+```bash
+docker compose restart
+```
+
+**Stop and remove all containers (clears data):**
+```bash
+docker compose down
+```
+
+**Rebuild specific service (e.g., backend after code changes):**
+```bash
+docker compose up -d --build backend
+```
+
+**View logs from a service:**
+```bash
+docker compose logs -f backend    # Follow backend logs in real-time
+docker compose logs postgres      # View postgres logs
+docker compose logs --tail=50     # Last 50 lines from all services
+```
+
+**Restart just one service:**
+```bash
+docker compose restart backend
+docker compose restart frontend
+```
+
 ---
 
 ## Run Locally (without Docker)
